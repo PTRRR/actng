@@ -92,3 +92,16 @@ first, so the new decision isn't silently shadowed.
 ## Configuration
 
 You can specify the profile location using the `ACTNG_PROFILE` environment variable. If not set, it defaults to a standard location in your home directory.
+
+## Workflow: Yearly Tax Filing
+
+A recurring use of `actng`: turning a year of bank statements into the
+category totals needed for a tax return.
+
+- [ ] Download all entries from every bank account for the tax year, as CSV.
+- [ ] Put all the CSVs in one folder, e.g. `taxes-2025/`.
+- [ ] Copy last year's `actng.json` profile into that folder (or `actng init` a fresh one if this is the first year), then run `actng taxes-2025` to launch the TUI and import the entries.
+- [ ] On the Review screen (`2`), work through the unknown entries; then sweep tag by tag on the Entries screen (`3`) using its per-tag filter (`f`) to refine anything mistagged, pressing `x` to add an exception for one-off entries that shouldn't retrain a merchant's usual tag.
+- [ ] Download the tax form: [21021-b_Quest_gen_indep_sans_compta_2025.pdf](https://www.vd.ch/fileadmin/user_upload/organisation/dfin/aci/fichiers_pdf/21021-b_Quest_gen_indep_sans_compta_2025.pdf).
+- [ ] Check the Summary screen (`6`) for the per-category (and now alphabetically sorted) totals, and use them to fill in the form's line items.
+- [ ] Transfer the totals from the form into the tax return.
